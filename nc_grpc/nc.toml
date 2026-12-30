@@ -1,0 +1,7 @@
+[package]
+name = "nc_grpc"
+version = "0.1.0"
+entry = "lib.nc"
+
+[policy]
+allow = []

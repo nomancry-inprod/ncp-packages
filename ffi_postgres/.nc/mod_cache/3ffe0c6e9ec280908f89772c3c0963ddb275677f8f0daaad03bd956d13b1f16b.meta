@@ -1,0 +1,7 @@
+module=ffi_postgres
+source_hash=3ffe0c6e9ec280908f89772c3c0963ddb275677f8f0daaad03bd956d13b1f16b
+pub_fns=17
+pub_structs=2
+pub_enums=0
+capabilities=FFI("pq")
+timestamp=1798534820

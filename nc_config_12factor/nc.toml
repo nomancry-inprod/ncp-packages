@@ -1,0 +1,7 @@
+[package]
+name = "nc_config_12factor"
+version = "0.1.0"
+entry = "src/lib.nc"
+
+[policy]
+allow = []

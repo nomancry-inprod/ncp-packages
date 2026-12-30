@@ -1,0 +1,7 @@
+[package]
+name = "redis_client"
+version = "0.1.0"
+entry = "redis_client.nc"
+
+[policy]
+allow = []

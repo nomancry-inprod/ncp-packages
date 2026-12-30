@@ -1,0 +1,7 @@
+[package]
+name = "nc_http_resilient"
+version = "0.1.0"
+entry = "src/lib.nc"
+
+[policy]
+allow = []

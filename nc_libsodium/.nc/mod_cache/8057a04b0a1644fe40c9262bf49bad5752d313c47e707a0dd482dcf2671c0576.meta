@@ -1,0 +1,7 @@
+module=main
+source_hash=8057a04b0a1644fe40c9262bf49bad5752d313c47e707a0dd482dcf2671c0576
+pub_fns=0
+pub_structs=0
+pub_enums=0
+capabilities=FFI("sodium")
+timestamp=1798596439

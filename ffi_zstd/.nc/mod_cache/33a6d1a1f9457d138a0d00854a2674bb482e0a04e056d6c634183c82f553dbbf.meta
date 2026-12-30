@@ -1,0 +1,7 @@
+module=ffi_zstd
+source_hash=33a6d1a1f9457d138a0d00854a2674bb482e0a04e056d6c634183c82f553dbbf
+pub_fns=8
+pub_structs=2
+pub_enums=0
+capabilities=FFI("zstd")
+timestamp=1798534820

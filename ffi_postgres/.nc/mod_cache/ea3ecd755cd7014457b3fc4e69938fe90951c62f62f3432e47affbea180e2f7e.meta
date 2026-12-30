@@ -1,0 +1,7 @@
+module=test_postgres_e2e
+source_hash=ea3ecd755cd7014457b3fc4e69938fe90951c62f62f3432e47affbea180e2f7e
+pub_fns=1
+pub_structs=0
+pub_enums=0
+capabilities=Env,FFI("pq"),IO
+timestamp=1798534820

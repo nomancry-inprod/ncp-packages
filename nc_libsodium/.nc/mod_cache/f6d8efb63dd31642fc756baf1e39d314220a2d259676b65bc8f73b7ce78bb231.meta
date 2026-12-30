@@ -1,0 +1,7 @@
+module=nc_libsodium
+source_hash=f6d8efb63dd31642fc756baf1e39d314220a2d259676b65bc8f73b7ce78bb231
+pub_fns=9
+pub_structs=0
+pub_enums=0
+capabilities=FFI("sodium")
+timestamp=1798596332
