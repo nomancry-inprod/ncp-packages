@@ -11,7 +11,7 @@ import lib
 // sslmode=disable matches the unencrypted CI service container while
 // ffi_postgres keeps NC_PG_SSLMODE_VERIFY_DEFAULT=1 for production defaults.
 //
-// Linear handle note: in Nomancry v4.4.0, reading `.handle` on a linear struct
+// Linear handle note: in Nomancry v0.0.41, reading `.handle` on a linear struct
 // consumes that binding (E219_USE_AFTER_MOVE if reused). We extract each handle
 // once into an `i64` for the raw-handle query calls and reconstruct
 // `PgConn { handle: ... }` / `PgResult { handle: ... }` when calling

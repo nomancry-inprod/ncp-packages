@@ -1,6 +1,6 @@
 mod nc_iter
 
-// Pure functional iterator & collection combinators for Nomancry v4.4.0.
+// Pure functional iterator & collection combinators for Nomancry v0.0.41.
 // Zero capabilities (`uses []`): deterministic, side-effect-free, safe under
 // strict capability sandboxing.
 
