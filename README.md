@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.jpg" alt="ncp-packages" width="220" />
+</p>
+
 # ncp-packages
 
 Standalone ecosystem packages extracted from [nomancry](https://github.com/nomancry-inprod/nomancry) (**103** non-builtin packages).
