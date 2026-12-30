@@ -5,7 +5,7 @@
 ## Overview
 
 - Provides pure-NC libraries (`nc_iter`, `jsonrpc`, `yaml`, `md`, `diff`), FFI bindings (`ffi_postgres`, `ffi_sqlite`, `ffi_tls`, `ffi_zstd`, `nc_libsodium`, `nc_sqlite3`), and backend integration kits (`nc_backend_kit`, `nc_connectors`).
-- Pairs with `nomancry-inprod/nomancry` (`v4.4.0`) and `nomancry-inprod/ncp-examples`.
+- Pairs with `nomancry-inprod/nomancry` (`v0.0.41`) and `nomancry-inprod/ncp-examples`.
 
 ## Links
 
