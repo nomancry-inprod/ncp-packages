@@ -134,7 +134,7 @@ pub fn test_db_pool_sqli_guard_and_idempotent_migrations() {
 
 @test
 pub fn test_jwt_oidc_auth_and_per_ip_rate_limiter() {
-    let pol: AuthPolicy = new_auth_policy("https://auth.benthica.internal", "nc-api", "db:read", secret("unit-test-signing-key"))
+    let pol: AuthPolicy = new_auth_policy("https://auth.nomancry.internal", "nc-api", "db:read", secret("unit-test-signing-key"))
     let tok_ok: str = mint_bearer_token(pol, "alice", "db:read db:write", 1700000500)
     let d_ok: AuthDecision = verify_bearer_header(pol, str_concat("Bearer ", tok_ok), 1700000100)
     assert(d_ok.ok)

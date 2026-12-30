@@ -18,7 +18,7 @@ match rpc_parse_request(line) {
 }
 ```
 
-A complete server is in [`examples/agent_tools`](../../examples/agent_tools/README.md).
+A complete server is in [`examples/agent_tools`](https://github.com/nomancry-inprod/ncp-examples/blob/main/agent_tools/README.md).
 
 ## API
 

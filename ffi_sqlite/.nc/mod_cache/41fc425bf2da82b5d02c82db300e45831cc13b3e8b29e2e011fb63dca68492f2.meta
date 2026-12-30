@@ -1,7 +1,0 @@
-module=test_sqlite_e2e
-source_hash=41fc425bf2da82b5d02c82db300e45831cc13b3e8b29e2e011fb63dca68492f2
-pub_fns=0
-pub_structs=0
-pub_enums=0
-capabilities=FFI("sqlite3"),FS.Read,FS.Write
-timestamp=1798534820

@@ -1,6 +1,6 @@
 # `nc_iter`
 
-Zero-capability (`allow = []`) pure functional iterator and collection combinators for Nomancry v3.2.0.
+Zero-capability (`allow = []`) pure functional iterator and collection combinators for Nomancry v4.4.0.
 
 ## Combinators
 

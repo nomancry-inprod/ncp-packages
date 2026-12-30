@@ -1,0 +1,15 @@
+# ncp-packages
+
+> Collection of 103 ecosystem and integration packages for Nomancry (`nc`).
+
+## Overview
+
+- Provides pure-NC libraries (`nc_iter`, `jsonrpc`, `yaml`, `md`, `diff`), FFI bindings (`ffi_postgres`, `ffi_sqlite`, `ffi_tls`, `ffi_zstd`, `nc_libsodium`, `nc_sqlite3`), and backend integration kits (`nc_backend_kit`, `nc_connectors`).
+- Pairs with `nomancry-inprod/nomancry` (`v4.4.0`) and `nomancry-inprod/ncp-examples`.
+
+## Links
+
+- README: https://github.com/nomancry-inprod/ncp-packages/blob/main/README.md
+- Examples: https://github.com/nomancry-inprod/ncp-examples
+- Registry: https://github.com/nomancry-inprod/registry
+- Ecosystem portal: https://github.com/nomancry-inprod/.github

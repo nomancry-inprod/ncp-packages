@@ -1,7 +1,0 @@
-module=ffi_tls
-source_hash=1bb18e075131e2853f6555fd0896c3f171a182dbd210d73a8424b35ac968be45
-pub_fns=7
-pub_structs=2
-pub_enums=0
-capabilities=FFI("tls"),Net.Https
-timestamp=1798534820

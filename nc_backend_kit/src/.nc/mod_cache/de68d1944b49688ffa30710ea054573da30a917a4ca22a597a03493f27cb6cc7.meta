@@ -1,7 +1,0 @@
-module=auth_ratelimit
-source_hash=de68d1944b49688ffa30710ea054573da30a917a4ca22a597a03493f27cb6cc7
-pub_fns=5
-pub_structs=4
-pub_enums=0
-capabilities=
-timestamp=1798596514

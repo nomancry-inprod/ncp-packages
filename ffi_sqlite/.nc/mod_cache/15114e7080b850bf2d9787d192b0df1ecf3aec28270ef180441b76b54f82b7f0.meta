@@ -1,7 +1,0 @@
-module=ffi_sqlite
-source_hash=15114e7080b850bf2d9787d192b0df1ecf3aec28270ef180441b76b54f82b7f0
-pub_fns=13
-pub_structs=2
-pub_enums=0
-capabilities=FFI("sqlite3"),FS.Read,FS.Write
-timestamp=1798533176
