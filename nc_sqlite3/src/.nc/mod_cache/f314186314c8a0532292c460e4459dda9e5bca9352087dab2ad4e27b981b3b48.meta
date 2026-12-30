@@ -1,7 +1,0 @@
-module=nc_sqlite3
-source_hash=f314186314c8a0532292c460e4459dda9e5bca9352087dab2ad4e27b981b3b48
-pub_fns=16
-pub_structs=0
-pub_enums=0
-capabilities=FFI("sqlite3")
-timestamp=1798596514

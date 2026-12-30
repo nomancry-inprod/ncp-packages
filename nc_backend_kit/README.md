@@ -1,6 +1,6 @@
 # nc_backend_kit
 
-Production backend starter kit for Nomancry (`v4.0.0+`), combining:
+Production backend starter kit for Nomancry (`v4.4.0`), combining:
 
 - **Lifecycle & Graceful Shutdown (`src/lifecycle.nc`)**: `STARTING -> READY -> DRAINING -> STOPPED` state machine with in-flight request tracking, overload backpressure (`429`), and drain rejection (`503`).
 - **Database Pool, SQLi Guard & Migrations (`src/db.nc`)**: Bounded connection checkout/release pool, fail-closed parameterized SQL guard, and idempotent BLAKE2b hash-chained migration ledger.
@@ -11,7 +11,7 @@ Production backend starter kit for Nomancry (`v4.0.0+`), combining:
 
 - `src/lifecycle.nc`: service lifecycle state machine, in-flight counter, overload and drain guards
 - `src/db.nc`, `src/pg_adapter.nc`: bounded pool, parameterized SQL guard, hash-chained migrations
-- `src/auth_ratelimit.nc`, `src/veil_bridge.nc`: JWT/OIDC auth, per-IP rate limiting, ephemeral secret leases and canaries
+- `src/auth_ratelimit.nc`, `src/veil_bridge.nc`: JWT/OIDC auth, per-IP rate limiting, ephemeral secret leases and canaries (via `ncp-vault` / `veil_bridge`)
 - `src/router.nc`, `src/server.nc`, `src/observability.nc`: HTTP/1.1 request parser, security headers, RFC 9457 errors, `/healthz`, `/readyz`, `/metrics`
 
 ## Capabilities

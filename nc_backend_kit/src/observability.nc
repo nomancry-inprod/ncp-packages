@@ -99,9 +99,9 @@ pub fn render_prometheus_metrics(lc: Lifecycle, pool: DbPool, total_5xx: i64, au
     let m7: str = str_concat("nc_http_auth_denied_total ", str_concat(i64_to_str(auth_denied), "\n"))
     let l8: str = "# HELP nc_http_rate_limited_total Requests rejected by per-IP rate limiter\n# TYPE nc_http_rate_limited_total counter\n"
     let m8: str = str_concat("nc_http_rate_limited_total ", str_concat(i64_to_str(rate_limited), "\n"))
-    let l9: str = "# HELP nc_veil_leases_verified_total Ephemeral Veil leases verified\n# TYPE nc_veil_leases_verified_total counter\n"
+    let l9: str = "# HELP nc_veil_leases_verified_total Ephemeral ncp-vault (veil_bridge) leases verified\n# TYPE nc_veil_leases_verified_total counter\n"
     let m9: str = str_concat("nc_veil_leases_verified_total ", str_concat(i64_to_str(veil_verified), "\n"))
-    let l10: str = "# HELP nc_veil_canary_alerts_total Veil canary tripwire alerts triggered\n# TYPE nc_veil_canary_alerts_total counter\n"
+    let l10: str = "# HELP nc_veil_canary_alerts_total ncp-vault (veil_bridge) canary tripwire alerts triggered\n# TYPE nc_veil_canary_alerts_total counter\n"
     let m10: str = str_concat("nc_veil_canary_alerts_total ", str_concat(i64_to_str(veil_canaries), "\n"))
     let base: str = str_concat(
         str_concat(str_concat(l1, m1), str_concat(l2, m2)),

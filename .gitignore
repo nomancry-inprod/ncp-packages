@@ -1,0 +1,5 @@
+**/.nc/
+**/.nc-cache/
+**/target/
+*.log
+.DS_Store

@@ -1,6 +1,6 @@
 mod veil_bridge
 
-// Zero-.env Ephemeral Secret Broker Bridge (Veil pattern):
+// Zero-.env Ephemeral Secret Broker Bridge (ncp-vault (veil_bridge) pattern):
 // Single-use nonce-bound linear SecretLease with replay/revocation ledger
 // and realistic zero-oracle Honey Decoy fallback + Canary alert counter.
 
