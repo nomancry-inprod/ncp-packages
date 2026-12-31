@@ -1,6 +1,6 @@
 # nc_backend_kit
 
-Production backend starter kit for Nomancry (`v0.0.41`), combining:
+Production backend starter kit for Nomancry (`v0.0.44`), combining:
 
 - **Lifecycle & Graceful Shutdown (`src/lifecycle.nc`)**: `STARTING -> READY -> DRAINING -> STOPPED` state machine with in-flight request tracking, overload backpressure (`429`), and drain rejection (`503`).
 - **Database Pool, SQLi Guard & Migrations (`src/db.nc`)**: Bounded connection checkout/release pool, fail-closed parameterized SQL guard, and idempotent BLAKE2b hash-chained migration ledger.
