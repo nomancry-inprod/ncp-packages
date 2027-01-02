@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NC_VERSION: "v0.0.45"
+
+jobs:
+  test-packages:
+    name: Test changed packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install nc compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          base_url="https://github.com/nomancry-inprod/nomancry/releases/download/${NC_VERSION}"
+          curl -fsSL "${base_url}/nc-linux-x86_64.tar.gz" -o "${tmp}/nc-linux-x86_64.tar.gz"
+          curl -fsSL "${base_url}/SHA256SUMS" -o "${tmp}/SHA256SUMS"
+          (cd "${tmp}" && grep 'nc-linux-x86_64.tar.gz' SHA256SUMS | sha256sum -c -)
+          tar -xzf "${tmp}/nc-linux-x86_64.tar.gz" -C "${tmp}"
+          mkdir -p "${HOME}/.local/bin"
+          nc_bin="$(find "${tmp}" -type f -name nc | head -n 1)"
+          test -n "${nc_bin}"
+          install -m 0755 "${nc_bin}" "${HOME}/.local/bin/nc"
+          echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+          "${HOME}/.local/bin/nc" --version
+
+      - name: Check and test packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="origin/${{ github.base_ref }}"
+            changed_pkgs="$(git diff --name-only "${base}...HEAD" -- '*.nc' '*/nc.toml' | cut -d/ -f1 | sort -u)"
+          elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            changed_pkgs="$(git diff --name-only "${{ github.event.before }}..${{ github.sha }}" -- '*.nc' '*/nc.toml' | cut -d/ -f1 | sort -u)"
+          else
+            changed_pkgs="$(find . -maxdepth 2 -name nc.toml -exec dirname {} \; | sed 's|^\./||' | sort -u)"
+          fi
+
+          if [ -z "${changed_pkgs}" ]; then
+            echo "No package .nc or nc.toml files changed; nothing to test."
+            exit 0
+          fi
+
+          tested=0
+          failed=0
+          while IFS= read -r pkg; do
+            [ -n "${pkg}" ] || continue
+            [ -d "${pkg}" ] || continue
+            echo "=== ${pkg} ==="
+            if [ -f "${pkg}/nc.toml" ]; then
+              if ! nc check --manifest "${pkg}/nc.toml"; then
+                echo "::error::nc check failed for ${pkg}"
+                failed=$((failed + 1))
+                continue
+              fi
+              if ! nc audit --manifest "${pkg}/nc.toml"; then
+                echo "::error::nc audit failed for ${pkg}"
+                failed=$((failed + 1))
+                continue
+              fi
+            fi
+            test_files="$(find "${pkg}" -maxdepth 3 -type f \( -name 'test_*.nc' -o -name '*_test.nc' \) | sort)"
+            if [ -z "${test_files}" ]; then
+              echo "No test_*.nc files found in ${pkg}; skipping test run."
+              continue
+            fi
+            while IFS= read -r tf; do
+              [ -n "${tf}" ] || continue
+              echo "  -> nc test ${tf}"
+              if ! nc test "${tf}"; then
+                echo "::error::nc test failed for ${tf}"
+                failed=$((failed + 1))
+              else
+                tested=$((tested + 1))
+              fi
+            done <<< "${test_files}"
+          done <<< "${changed_pkgs}"
+
+          echo "Summary: ${tested} test file(s) passed, ${failed} failure(s)."
+          if [ "${failed}" -ne 0 ]; then
+            exit 1
+          fi

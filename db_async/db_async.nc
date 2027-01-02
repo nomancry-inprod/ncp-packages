@@ -387,17 +387,6 @@ pub fn retry_backoff_ms(attempt: i64, base_ms: i64, max_ms: i64) -> i64 {
     return delay
 }
 
-fn contains_i64(xs: vec[i64], target: i64) -> bool {
-    let mut i = 0
-    while i < xs.len() {
-        if xs[i] == target {
-            return true
-        }
-        i = i + 1
-    }
-    return false
-}
-
 // Validates SQL bind placeholder counts against param_count.
 // Ignores single-quoted strings ('', escaped ''), double-quoted identifiers (""),
 // line comments (-- ... \n), and block comments (/* ... */).
@@ -484,7 +473,7 @@ pub fn validate_placeholders(sql: str, param_count: i64) -> res[i64, str] {
             if idx_val == 0 {
                 return Err("validate_placeholders: $0 is not a valid placeholder")
             }
-            if !contains_i64(dollar_seen, idx_val) {
+            if idx_val not in dollar_seen {
                 dollar_seen.push(idx_val)
             }
             if idx_val > dollar_max {

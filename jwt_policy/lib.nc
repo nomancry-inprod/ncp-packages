@@ -273,18 +273,7 @@ pub fn is_alg_allowed(alg: str, allowed_algs: vec[str]) -> bool
     if has_crlf(alg) || is_alg_none_or_missing(alg) {
         return false
     }
-    if allowed_algs.len() == 0 {
-        return false
-    }
-    let mut i = 0
-    while i < allowed_algs.len() {
-        let candidate = allowed_algs[i]
-        if !has_crlf(candidate) && !is_alg_none_or_missing(candidate) && str_eq(alg, candidate) {
-            return true
-        }
-        i = i + 1
-    }
-    return false
+    return alg in allowed_algs
 }
 
 // Validates the token header algorithm against `allowed_algs` and optionally
@@ -318,22 +307,6 @@ pub fn validate_alg(alg: str, expected_key_alg: str, allowed_algs: vec[str]) -> 
 
 // ── Exact allowlist matching (iss / aud) ──────────────────────────────────────
 
-fn vec_contains_exact_non_empty(items: vec[str], target: str) -> bool
-    uses []
-{
-    if str_len(target) == 0 || has_crlf(target) {
-        return false
-    }
-    let mut i = 0
-    while i < items.len() {
-        let candidate = items[i]
-        if str_len(candidate) > 0 && !has_crlf(candidate) && str_eq(candidate, target) {
-            return true
-        }
-        i = i + 1
-    }
-    return false
-}
 
 // Validates `iss` and `aud` against exact non-empty allowlists.
 pub fn validate_iss_aud(
@@ -353,7 +326,7 @@ pub fn validate_iss_aud(
     if str_len(iss) == 0 {
         return validation_err("missing_iss")
     }
-    if !vec_contains_exact_non_empty(allowed_iss, iss) {
+    if iss not in allowed_iss {
         return validation_err("iss_not_allowed")
     }
     if allowed_aud.len() == 0 {
@@ -362,7 +335,7 @@ pub fn validate_iss_aud(
     if str_len(aud) == 0 {
         return validation_err("missing_aud")
     }
-    if !vec_contains_exact_non_empty(allowed_aud, aud) {
+    if aud not in allowed_aud {
         return validation_err("aud_not_allowed")
     }
     return validation_ok()

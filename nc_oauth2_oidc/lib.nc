@@ -1146,16 +1146,7 @@ pub fn validate_jwt_alg(
     if allowed_algs.len() == 0 {
         return Err("empty_alg_allowlist")
     }
-    let mut found = false
-    let mut i: i64 = 0
-    while i < allowed_algs.len() {
-        let cand = allowed_algs[i]
-        if !is_alg_none_or_empty(cand) && str_eq(alg, cand) {
-            found = true
-        }
-        i = i + 1
-    }
-    if !found {
+    if alg not in allowed_algs {
         return Err("alg_not_allowed")
     }
     if str_len(expected_key_alg) > 0 {

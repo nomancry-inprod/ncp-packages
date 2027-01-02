@@ -169,7 +169,7 @@ fn find_savepoint_index(savepoints: vec[str], name: str) -> i64
 pub fn tx_has_savepoint(tx: TxState, name: str) -> bool
     uses []
 {
-    return find_savepoint_index(tx.savepoints, name) >= 0
+    return name in tx.savepoints
 }
 
 // SQL statement builders (zero-cap, pure strings).
@@ -342,7 +342,7 @@ pub fn savepoint(tx: TxState, name: str) -> TxResult
     if !is_valid_savepoint_name(name) {
         return TxResult { tx: tx, ok: false, sql: "", err: "invalid_savepoint_name" }
     }
-    if find_savepoint_index(tx.savepoints, name) >= 0 {
+    if tx_has_savepoint(tx, name) {
         return TxResult { tx: tx, ok: false, sql: "", err: "duplicate_savepoint" }
     }
     let mut next_sp: vec[str] = []

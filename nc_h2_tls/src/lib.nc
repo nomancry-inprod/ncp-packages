@@ -28,20 +28,10 @@ pub fn alpn_name(p: AlpnProtocol) -> str {
 }
 
 pub fn negotiate_alpn(client_offers: vec[str], allow_h2: bool) -> AlpnProtocol {
-    let mut has_h1: bool = false
-    let n: i64 = client_offers.len()
-    let mut i: i64 = 0
-    while i < n {
-        let offer: str = client_offers[i]
-        if allow_h2 && str_eq(offer, "h2") {
-            return AlpnProtocol.H2
-        }
-        if str_eq(offer, "http/1.1") {
-            has_h1 = true
-        }
-        i = i + 1
+    if allow_h2 && ("h2" in client_offers) {
+        return AlpnProtocol.H2
     }
-    if has_h1 {
+    if "http/1.1" in client_offers {
         return AlpnProtocol.Http11
     }
     return AlpnProtocol.Unknown

@@ -464,14 +464,7 @@ fn check_controls(raw: str) -> str
 pub fn is_port_allowed(port: i64, allowed_ports: vec[i64]) -> bool
     uses []
 {
-    let mut i = 0
-    while i < allowed_ports.len() {
-        if allowed_ports[i] == port {
-            return true
-        }
-        i = i + 1
-    }
-    return false
+    return port in allowed_ports
 }
 
 // Returns true if normalized host matches a blocked internal/local/metadata name.

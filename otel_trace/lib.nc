@@ -658,19 +658,6 @@ pub fn format_tracestate_entry(key: str, val: str) -> str
     return str_concat(str_concat(key, "="), val)
 }
 
-fn contains_str(items: vec[str], target: str) -> bool
-    uses []
-{
-    let mut i = 0
-    while i < items.len() {
-        if str_eq(items[i], target) {
-            return true
-        }
-        i = i + 1
-    }
-    return false
-}
-
 // Validates a full comma-separated W3C `tracestate` header value:
 // - rejects CR/LF
 // - rejects more than 32 non-empty list-members
@@ -703,7 +690,7 @@ pub fn validate_tracestate(header: str) -> bool
                 if !res.ok {
                     return false
                 }
-                if contains_str(seen, res.key) {
+                if res.key in seen {
                     return false
                 }
                 seen.push(res.key)

@@ -253,20 +253,6 @@ fn csp_fail(b: CspBuilder, code: str) -> CspBuilder
     }
 }
 
-fn has_directive_name(names: vec[str], target: str) -> bool
-    uses []
-{
-    let count = names.len()
-    let mut i = 0
-    while i < count {
-        if str_eq(names[i], target) {
-            return true
-        }
-        i = i + 1
-    }
-    return false
-}
-
 // Adds a directive with a value (e.g. `csp_add_directive(b, "default-src", "'none'")`).
 // Rejects invalid directive names, CRLF/NUL/semicolon injection in values, and duplicates.
 pub fn csp_add_directive(b: CspBuilder, name: str, value: str) -> CspBuilder
@@ -281,7 +267,7 @@ pub fn csp_add_directive(b: CspBuilder, name: str, value: str) -> CspBuilder
     if !is_valid_directive_value(value) {
         return csp_fail(b, "invalid_directive_value")
     }
-    if has_directive_name(b.names, name) {
+    if name in b.names {
         return csp_fail(b, "duplicate_directive")
     }
     let entry = str_concat(str_concat(name, " "), str_trim(value))
@@ -307,7 +293,7 @@ pub fn csp_add_flag(b: CspBuilder, name: str) -> CspBuilder
     if !is_valid_directive_name(name) {
         return csp_fail(b, "invalid_directive_name")
     }
-    if has_directive_name(b.names, name) {
+    if name in b.names {
         return csp_fail(b, "duplicate_directive")
     }
     let mut next_dirs = b.directives

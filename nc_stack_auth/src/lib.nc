@@ -171,15 +171,7 @@ pub fn has_scope(scopes: vec[str], required_scope: str) -> bool
     if str_len(required_scope) == 0 {
         return false
     }
-    let mut i: i64 = 0
-    let count = scopes.len()
-    while i < count {
-        if str_eq(scopes[i], required_scope) {
-            return true
-        }
-        i = i + 1
-    }
-    return false
+    return required_scope in scopes
 }
 
 // ---------------------------------------------------------------------------

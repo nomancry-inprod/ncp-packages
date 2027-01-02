@@ -174,22 +174,6 @@ fn is_tenant_body_char(ch: str) -> bool
     return is_ascii_lower_or_digit(ch) || str_eq(ch, "_") || str_eq(ch, "-")
 }
 
-fn vec_contains_exact_non_empty(items: vec[str], target: str) -> bool
-    uses []
-{
-    if str_len(target) == 0 || has_crlf(target) {
-        return false
-    }
-    let mut i = 0
-    while i < items.len() {
-        let candidate = items[i]
-        if str_len(candidate) > 0 && !has_crlf(candidate) && str_eq(candidate, target) {
-            return true
-        }
-        i = i + 1
-    }
-    return false
-}
 
 // ── Tenant ID validation ──────────────────────────────────────────────────────
 
@@ -276,7 +260,7 @@ pub fn validate_role_and_scopes(
     if str_len(actor_role) == 0 {
         return decision_deny("missing_actor_role")
     }
-    if !vec_contains_exact_non_empty(allowed_roles, actor_role) {
+    if actor_role not in allowed_roles {
         return decision_deny("role_not_allowed")
     }
     let mut i = 0
@@ -285,7 +269,7 @@ pub fn validate_role_and_scopes(
         if str_len(req) == 0 {
             return decision_deny("invalid_required_scope")
         }
-        if !vec_contains_exact_non_empty(actor_scopes, req) {
+        if req not in actor_scopes {
             return decision_deny("missing_required_scope")
         }
         i = i + 1
