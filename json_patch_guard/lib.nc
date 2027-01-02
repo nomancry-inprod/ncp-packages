@@ -350,15 +350,10 @@ pub fn validate_operation_with_allowlist(op: str, allowed: vec[str]) -> PatchVal
     if !base.ok {
         return base
     }
-    let count = allowed.len()
-    let mut i = 0
-    while i < count {
-        if str_eq(allowed[i], op) {
-            return val_ok()
-        }
-        i = i + 1
+    if op not in allowed {
+        return val_err("operation_not_allowed")
     }
-    return val_err("operation_not_allowed")
+    return base
 }
 
 // ── RFC 6902 patch operation & batch validation ───────────────────────────────

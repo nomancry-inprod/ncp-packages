@@ -310,19 +310,6 @@ pub fn wrap_transaction(dialect: DbDialect, body_sql: str, lock_id: i64) -> str
 // Registry Validation
 // ---------------------------------------------------------------------------
 
-fn version_seen(seen: vec[i64], target: i64) -> bool
-    uses []
-{
-    let mut i: i64 = 0
-    while i < seen.len() {
-        if seen[i] == target {
-            return true
-        }
-        i = i + 1
-    }
-    return false
-}
-
 // Detects duplicate versions, non-positive versions, empty SQL, and missing down SQL warnings.
 pub fn validate_registry(migrations: vec[Migration]) -> ValidationReport
     uses []
@@ -339,7 +326,7 @@ pub fn validate_registry(migrations: vec[Migration]) -> ValidationReport
         if m.version <= 0 {
             errors.push(str_concat("non-positive migration version: ", v_str))
         } else {
-            if version_seen(seen, m.version) {
+            if m.version in seen {
                 errors.push(str_concat("duplicate migration version: ", v_str))
             } else {
                 seen.push(m.version)

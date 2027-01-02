@@ -119,18 +119,7 @@ pub fn is_alg_allowed(alg: str, allowed_algs: vec[str]) -> bool
     if is_alg_none_or_missing(alg) {
         return false
     }
-    if allowed_algs.len() == 0 {
-        return false
-    }
-    let mut i = 0
-    while i < allowed_algs.len() {
-        let candidate = allowed_algs[i]
-        if !is_alg_none_or_missing(candidate) && str_eq(alg, candidate) {
-            return true
-        }
-        i = i + 1
-    }
-    return false
+    return alg in allowed_algs
 }
 
 // Constant-time token/secret comparison backed by Nomancry's built-in `ct_eq`
@@ -206,28 +195,12 @@ pub fn is_claims_valid(claims: Claims, policy: ClaimPolicy, now: i64) -> bool
     return validate_claims(claims, policy, now).ok
 }
 
-fn vec_contains_exact(items: vec[str], target: str) -> bool
-    uses []
-{
-    if str_len(target) == 0 {
-        return false
-    }
-    let mut i = 0
-    while i < items.len() {
-        if str_eq(items[i], target) {
-            return true
-        }
-        i = i + 1
-    }
-    return false
-}
-
 // Returns true if `claims.scopes` contains an exact match for `required_scope`.
 // Rejects empty `required_scope`.
 pub fn has_scope(claims: Claims, required_scope: str) -> bool
     uses []
 {
-    return vec_contains_exact(claims.scopes, required_scope)
+    return str_len(required_scope) > 0 && (required_scope in claims.scopes)
 }
 
 // Returns true if `claims.scopes` contains every scope in `required_scopes`.
@@ -251,7 +224,7 @@ pub fn has_all_scopes(claims: Claims, required_scopes: vec[str]) -> bool
 pub fn has_role(claims: Claims, required_role: str) -> bool
     uses []
 {
-    return vec_contains_exact(claims.roles, required_role)
+    return str_len(required_role) > 0 && (required_role in claims.roles)
 }
 
 // Returns true if `claims.roles` contains at least one non-empty role listed

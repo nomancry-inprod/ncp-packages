@@ -71,19 +71,6 @@ fn vec_has_crlf(items: vec[str]) -> bool
     return false
 }
 
-fn vec_contains_exact(items: vec[str], target: str) -> bool
-    uses []
-{
-    let mut i = 0
-    while i < items.len() {
-        if str_eq(items[i], target) {
-            return true
-        }
-        i = i + 1
-    }
-    return false
-}
-
 // Returns true iff `pct` is within inclusive `[0, 100]`.
 pub fn is_valid_pct(pct: i64) -> bool
     uses []
@@ -286,10 +273,10 @@ pub fn evaluate_flag(flag: FeatureFlag, subject_id: str) -> EvalDecision
         return decision_make(false, -1, "kill_switch_off", "")
     }
     // Exact denylist takes strict precedence over allowlist.
-    if vec_contains_exact(flag.denylist, subject_id) {
+    if subject_id in flag.denylist {
         return decision_make(false, -1, "denylist_match", "")
     }
-    if vec_contains_exact(flag.allowlist, subject_id) {
+    if subject_id in flag.allowlist {
         return decision_make(true, -1, "allowlist_match", "")
     }
     if !is_valid_pct(flag.rollout_pct) {

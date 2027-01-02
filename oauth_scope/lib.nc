@@ -141,19 +141,6 @@ fn str_ends_with(s: str, suffix: str) -> bool
     return str_eq(str_slice(s, n - p, n), suffix)
 }
 
-fn vec_contains_exact(items: vec[str], target: str) -> bool
-    uses []
-{
-    let mut i = 0
-    while i < items.len() {
-        if str_eq(items[i], target) {
-            return true
-        }
-        i = i + 1
-    }
-    return false
-}
-
 // ── Token validation ──────────────────────────────────────────────────────────
 
 // Validates a single RFC 6749 `scope-token` (`1*NQCHAR`) and max length bound.
@@ -213,7 +200,7 @@ pub fn dedup_scopes(scopes: vec[str]) -> vec[str]
     let mut i = 0
     while i < scopes.len() {
         let tok = scopes[i]
-        if !vec_contains_exact(out, tok) {
+        if tok not in out {
             out.push(tok)
         }
         i = i + 1
@@ -292,7 +279,7 @@ pub fn parse_scopes(raw: str, policy: ScopePolicy) -> ScopeParseResult
                 if !vr.allowed {
                     return parse_err(vr.err)
                 }
-                if vec_contains_exact(out, tok) {
+                if tok in out {
                     dup_count = dup_count + 1
                 } else {
                     out.push(tok)

@@ -518,17 +518,6 @@ pub fn resp3_cmd_publish(channel: str, message: str) -> opt[str] {
 // Pub/Sub Subscription State Machine
 // ---------------------------------------------------------------------------
 
-fn vec_contains_str(items: vec[str], target: str) -> bool {
-    let mut i = 0
-    while i < items.len() {
-        if str_eq(items[i], target) {
-            return true
-        }
-        i = i + 1
-    }
-    return false
-}
-
 fn vec_add_unique(items: vec[str], value: str) -> vec[str] {
     let mut out: vec[str] = []
     let mut found = false
@@ -577,11 +566,11 @@ pub fn pubsub_subscription_count(state: PubSubState) -> i64 {
 }
 
 pub fn pubsub_has_channel(state: PubSubState, channel: str) -> bool {
-    return vec_contains_str(state.channels, channel)
+    return channel in state.channels
 }
 
 pub fn pubsub_has_pattern(state: PubSubState, pattern: str) -> bool {
-    return vec_contains_str(state.patterns, pattern)
+    return pattern in state.patterns
 }
 
 pub fn pubsub_on_subscribe(state: PubSubState, channel: str) -> PubSubState {
